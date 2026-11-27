@@ -1,0 +1,318 @@
+giga_nomadic_headquarters_0 = {
+    entity = "construction_platform_entity"
+    construction_entity = "construction_platform_entity"
+    portrait = "GFX_megastructure_construction_background"
+    place_entity_on_planet_plane = no
+    entity_offset = { x = 0 y = -20 }
+    prerequisites = {
+        tech_mega_engineering #todo choose tech
+    }
+
+
+    outliner_trigger = {
+        exists = owner
+        NOT = { has_megastructure_flag = giga_outliner_hidden_by_@owner }
+    }
+
+    build_time = 1080
+    resources = {
+        category = giga_megastructures
+        cost = {
+            unity = @giga_big_mega_start_unity_cost
+        }
+        inline_script = {
+            script = megastructures/generic_parts/giga_mega_alloy_cost
+            alloys = 5000
+        }
+        cost = { alloys = -1 multiplier = value:giga_ai_savings_cost|CATEGORY|resource|RESOURCE|alloys|AMOUNT|5000| }
+        cost = { unity = -1 multiplier = value:giga_ai_savings_cost|CATEGORY|resource|RESOURCE|unity|AMOUNT|@giga_big_mega_start_unity_cost| }
+        upkeep = { energy = 5 }
+    }
+    on_build_start = {
+        giga_ai_savings_withdraw = { CATEGORY = important RESOURCE = alloys AMOUNT = 5000 }
+        giga_ai_savings_withdraw = { CATEGORY = important RESOURCE = unity  AMOUNT = @giga_big_mega_start_unity_cost }
+    }
+    on_build_cancel = {
+        giga_ai_savings_refund = { CATEGORY = important RESOURCE = alloys }
+        giga_ai_savings_refund = { CATEGORY = important RESOURCE = unity }
+    }
+
+    potential = {
+        #unless new tech used check for nomads
+        is_nomadic = yes
+
+        has_technology = tech_mega_engineering #todo decide tech
+        NOT = { has_global_flag = giga_nomadic_headquarters_disabled }
+        OR = {
+            has_global_flag = giga_nomadic_headquarters_capped_u
+            check_variable = { #todo set variable
+                which = giga_current_nomadic_headquarters
+                value < value:giga_nomadic_headquarters_limit
+            }
+        }
+    }
+
+    possible = {
+        #could be changed to nomad exclusive
+        inline_script = megastructures/system_ownership_or_waystation_check
+        custom_tooltip = {
+            fail_text = "requires_no_giga_nomadic_headquarters"
+            NOT = {
+                any_system_megastructure = {
+                    OR = {
+                        is_megastructure_type = giga_nomadic_headquarters_0
+                        is_megastructure_type = giga_nomadic_headquarters_1
+                    }
+                }
+            }
+        }
+        custom_tooltip = {
+            fail_text = "requires_not_capped"
+            from = {
+                OR = {
+                    has_global_flag = giga_nomadic_headquarters_capped_u
+                    check_variable = {
+                        which = giga_current_nomadic_headquarters
+                        value < value:giga_nomadic_headquarters_limit
+                    }
+                }
+            }
+        }
+    }
+
+    placement_rules = {
+        planet_possible = {
+            custom_tooltip = {
+                fail_text = "requires_no_anomaly"
+                NOT = { has_anomaly = yes }
+            }
+            custom_tooltip = {
+                fail_text = "requires_survey_not_habitable"
+                is_surveyed = {			# prevent leaking habitability information
+                    who = prev.from
+                    status = yes
+                }
+                colonizable_planet = no
+            }
+            custom_tooltip = {
+                fail_text = "requires_not_astral_scar"
+                is_astral_scar = no
+            }
+            custom_tooltip = {
+                fail_text = "requires_not_ring_world"
+                is_ringworld = no
+            }
+            custom_tooltip = {
+                fail_text = "requires_no_existing_megastructure"
+                has_any_megastructure = no
+            }
+
+            #todo whether it can be built on planets with orbital stations
+        }
+    }
+
+    on_build_complete = {
+        save_event_target_as = giga_system
+        if = { limit = { exists = fromfrom.planet } fromfrom.planet = { save_event_target_as = giga_planet } }
+        from = {
+            create_message = {
+                type = MEGASTRUCTURE_BUILT
+                localization = MESSAGE_MEGASTRUCTURE_BUILT
+                days = 30
+                target = from # the Go To
+                variable = {
+                    type = name
+                    localization = MEGASTRUCTURE
+                    scope = from
+                }
+                variable = {
+                    type = name
+                    localization = SYSTEM
+                    scope = root
+                }
+            }
+            change_variable = { which = giga_current_nomadic_headquarters value = 1 }
+        }
+        fromfrom.planet = {
+            if = { limit = { exists = orbital_station } orbital_station = { dismantle = yes } }
+            #todo decide whether this should destroy another empire's orbital station and if so, whether this creates opinion malus
+
+            giga_set_has_mega_flag = yes
+            set_planet_flag = has_giga_nomadic_headquarters
+        }
+    }
+
+    dismantle_cost = {
+        category = giga_megastructures
+        cost = {
+            energy = 5000
+        }
+    }
+
+    dismantle_time = 360
+    dismantle_potential = {
+        always = yes
+    }
+    dismantle_possible = {
+        can_dismantle_megastructure = {
+            TECH = tech_mega_engineering #todo decide tech
+        }
+    }
+    on_dismantle_complete = {
+        fromfrom.planet = {
+            giga_clear_has_mega_flag = yes
+            remove_planet_flag = has_giga_nomadic_headquarters
+        }
+        from = {
+            add_resource = {
+                alloys = 5000
+                mult = modifier:megastructure_dismantle_refund_mult
+            }
+            if = {
+                limit = {
+                    check_variable = {
+                        which = giga_current_nomadic_headquarters
+                        value >= 1
+                    }
+                }
+                change_variable = {
+                    which = giga_current_nomadic_headquarters
+                    value = -1
+                }
+            }
+        }
+    }
+
+    ai_weight = {
+        weight = value:giga_ai_base_mega
+
+        mult = value:giga_ai_upkeep|RESOURCE|energy|AMOUNT|100|
+        mult = value:giga_ai_no_colony
+        mult = value:giga_ai_weight_savings|CATEGORY|important|RESOURCE|alloys|AMOUNT|20000|
+
+        modifier = {
+            factor = 2.0
+            from = { is_nomadic = yes }
+        }
+    }
+}
+
+
+giga_nomadic_headquarters_1 = {
+    entity = "orbital_naval_logistics_1_entity"
+    construction_entity = "orbital_naval_logistics_1_construction_entity"
+    portrait = "GFX_megastructure_strategic_coordination_center_background"
+    place_entity_on_planet_plane = no
+    entity_offset = { x = 0 y = -20 }
+    upgrade_from = { giga_nomadic_headquarters_0 }
+    construction_blocks_and_blocked_by = self_type
+
+    outliner_trigger = {
+        exists = owner
+        NOT = { has_megastructure_flag = giga_outliner_hidden_by_@owner }
+    }
+
+    build_time = 3600
+    resources = {
+        category = giga_megastructures
+        cost = {
+            unity = @giga_big_mega_unity_cost
+        }
+        inline_script = {
+            script = megastructures/generic_parts/giga_mega_alloy_cost
+            alloys = 15000
+        }
+        cost = { alloys = -1 multiplier = value:giga_ai_savings_cost|CATEGORY|important|RESOURCE|alloys|AMOUNT|15000| }
+        cost = { unity = -1 multiplier = value:giga_ai_savings_cost|CATEGORY|important|RESOURCE|unity|AMOUNT|@giga_big_mega_unity_cost| }
+        upkeep = {
+            energy = 25
+            trade = 10
+        }
+    }
+
+    country_modifier = {
+        #todo decide base modifiers or none
+        arkship_action_speed = 0.01
+    }
+    modules = {
+        #todo add modules
+        #giga_nomadic_headquarters_module_test
+    }
+    initial_module_capacity = 1
+    max_module_capacity = 3
+
+    on_build_start = {
+        giga_ai_savings_withdraw = { CATEGORY = important RESOURCE = alloys AMOUNT = 15000 }
+        giga_ai_savings_withdraw = { CATEGORY = important RESOURCE = unity  AMOUNT = @giga_big_mega_unity_cost }
+    }
+
+    on_build_complete = {
+        fromfrom = { set_megastructure_flag = giga_outliner_hidden_by_@owner }
+        save_event_target_as = giga_system
+        if = { limit = { exists = fromfrom.planet } fromfrom.planet = { save_event_target_as = giga_planet } }
+        from = {
+            create_message = {
+                type = MEGASTRUCTURE_UPGRADED
+                localization = MESSAGE_MEGASTRUCTURE_UPGRADED
+                days = 30
+                target = from # the Go To
+                variable = {
+                    type = name
+                    localization = MEGASTRUCTURE
+                    scope = from
+                }
+                variable = {
+                    type = name
+                    localization = SYSTEM
+                    scope = root
+                }
+            }
+        }
+    }
+
+    dismantle_cost = {
+        category = giga_megastructures
+        cost = {
+            energy = 7500
+        }
+    }
+
+    dismantle_time = 360
+
+    dismantle_potential = {
+        always = yes
+    }
+
+    dismantle_possible = {
+        can_dismantle_megastructure = {
+            TECH = tech_mega_engineering #todo decide tech
+        }
+    }
+
+    on_dismantle_complete = {
+        fromfrom.planet = {
+            giga_clear_has_mega_flag = yes
+            remove_planet_flag = has_giga_nomadic_headquarters
+        }
+        from = {
+            add_resource = {
+                alloys = 15000
+                mult = modifier:megastructure_dismantle_refund_mult
+            }
+            if = {
+                limit = {
+                    check_variable = {
+                        which = giga_current_nomadic_headquarters
+                        value >= 1
+                    }
+                }
+                change_variable = {
+                    which = giga_current_nomadic_headquarters
+                    value = -1
+                }
+            }
+        }
+    }
+
+    ai_weight = { factor = value:giga_ai_base_continue } # If we can build it, we will build it
+}
