@@ -164,34 +164,10 @@ succ_0 = {
 		can_dismantle_megastructure = {
 			TECH = giga_tech_succ
 		}
-		custom_tooltip = {
-			fail_text = "requires_no_same_kilo_dismantling_in_system"
-			OR = {
-				# needs dismantle_possible to be true when the dismantle timer is done
-				planet = { has_planet_flag = giga_dismantling_succ }
-				solar_system = {
-					NOT = { any_system_planet = { has_planet_flag = giga_dismantling_succ } }
-				}
-			}
-		}
-	}
-
-	on_dismantle_start = {
-		fromfrom.planet = {
-			set_planet_flag = giga_dismantling_succ
-		}
-	}
-
-	on_dismantle_cancel = {
-		fromfrom.planet = {
-			remove_planet_flag = giga_dismantling_succ
-		}
 	}
 
 	on_dismantle_complete = {
-		random_system_planet = {
-			limit = { has_planet_flag = giga_dismantling_succ }
-			remove_planet_flag = giga_dismantling_succ
+		fromfrom.planet = {
 			remove_planet_flag = has_megastructure
 		}
 		from = {
@@ -278,17 +254,6 @@ succ_1 = {
 		from = {
 			country_event = { id = giga_dialog.1903 }				# Notification
 			set_country_flag = has_built_or_repaired_megastructure	# Triggers Galactic Wonders
-			if = {
-				limit = {
-					NOR = {
-						has_global_flag = giga_achievements_disabled
-						has_country_flag = giga_achievement_76
-					}
-				}
-				set_country_flag = giga_achievement_76
-				set_timed_country_flag = { flag = giga_achievement_76_notification days = 30 }
-				giga_achievement_sound = yes
-			}
 		}
 	}
 
@@ -309,34 +274,10 @@ succ_1 = {
 		can_dismantle_megastructure = {
 			TECH = giga_tech_succ
 		}
-		custom_tooltip = {
-			fail_text = "requires_no_same_kilo_dismantling_in_system"
-			OR = {
-				# needs dismantle_possible to be true when the dismantle timer is done
-				planet = { has_planet_flag = giga_dismantling_succ }
-				solar_system = {
-					NOT = { any_system_planet = { has_planet_flag = giga_dismantling_succ } }
-				}
-			}
-		}
-	}
-
-	on_dismantle_start = {
-		fromfrom.planet = {
-			set_planet_flag = giga_dismantling_succ
-		}
-	}
-
-	on_dismantle_cancel = {
-		fromfrom.planet = {
-			remove_planet_flag = giga_dismantling_succ
-		}
 	}
 
 	on_dismantle_complete = {
-		random_system_planet = {
-			limit = { has_planet_flag = giga_dismantling_succ }
-			remove_planet_flag = giga_dismantling_succ
+		fromfrom.planet = {
 			remove_planet_flag = has_megastructure
 			remove_deposit = d_exotic_gases_3
 			remove_modifier = succ_mod

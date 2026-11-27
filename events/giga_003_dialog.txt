@@ -1789,7 +1789,7 @@ country_event = {
 	desc = "giga_dialog.2603.desc"
 	picture = GFX_evt_attack_moon
 	show_sound = event_ringworld_build_complete
-	location = event_target:giga_planet
+	location = event_target:newly_built_moon
 	is_triggered_only = yes
 	option = { name = "giga_dialog.2603.a" }
 }
@@ -1942,6 +1942,7 @@ country_event = {
 	picture = GFX_evt_binary_stars
 	show_sound = event_dyson_sphere_build_complete
 	is_triggered_only = yes
+	location = event_target:giga_system
 	option = { name = "giga_dialog.2807.a" }
 }
 
@@ -4284,23 +4285,6 @@ country_event = {
 	}
 }
 #
-country_event = {
-	id = giga_dialog.13701
-	title = "giga_dialog.13701.name"
-	desc = "giga_dialog.13701.desc"
-	picture = GFX_evt_manage_tutorial
-	show_sound = event_dyson_sphere_build_complete
-	location = from.planet
-	is_triggered_only = yes
-	trigger = { 
-		from = { giga_is_manageable_mega = yes } 
-		NOT = { has_country_flag = mega_manage_tutorial_shown }
-	}
-	immediate = {
-		set_country_flag = mega_manage_tutorial_shown
-	}
-	option = { default_hide_option = yes name = OK }
-}
 #################################################
 ### Atmospheric Storm Observatory ###############
 #################################################

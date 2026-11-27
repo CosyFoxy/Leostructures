@@ -339,17 +339,6 @@ lunar_disco_ball_2 = {
 				limit = { NOT = { has_global_flag = managing_giga_megastructure } }
 				country_event = { id = giga_dialog.203 }	# Notification
 			}
-			if = {
-				limit = {
-					NOR = {
-						has_global_flag = giga_achievements_disabled
-						has_country_flag = giga_achievement_60
-					}
-				}
-				set_country_flag = giga_achievement_60
-				set_timed_country_flag = { flag = giga_achievement_60_notification days = 30 }
-				giga_achievement_sound = yes
-			}
 		}
 		fromfrom.planet = {
 			if = {
@@ -390,18 +379,7 @@ lunar_disco_ball_2 = {
 	dismantle_time = 360
 	
 	on_dismantle_complete = {
-		random_system_planet = {
-			limit = { 
-				is_planet_class = pc_disco_moon 
-				NOT = { 
-					solar_system = { 
-						any_system_megastructure = { 
-							is_megastructure_type = lunar_disco_ball_2
-							planet? = { is_same_value = root }
-						} 
-					} 
-				}
-			}
+		fromfrom.planet = {
 			change_pc = pc_barren_cold
 			clear_disco_moon_modifiers = yes
 			remove_carrier_flag = megastructure
