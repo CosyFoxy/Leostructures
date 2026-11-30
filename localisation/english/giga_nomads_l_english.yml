@@ -318,8 +318,40 @@
  mod_starbase_stockpile_giga_sr_iodizium_capacity_add:0 "£giga_sr_iodizium£ $giga_sr_iodizium$ Waystation Stockpile Capacity"
  mod_station_gatherers_giga_sr_iodizium_produces_mult:0 "£giga_sr_iodizium£ $giga_sr_iodizium$ Collected"
 
+ ############################################################################################################################################################
+ ####### NOMAD MEGASTRUCTURES
+ ############################################################################################################################################################
+
  ###############################
  ###   Nomad Mega Placement  ###
  ###############################
 
  requires_unowned_or_vassal_system:0 "$TRIGGER_FAIL$Requires the system to be §Yunowned§! or owned by a ['concept_subject', §YSubject§!]."
+
+ #Opinion Modifier
+ giga_nomads_destroyed_orbital_station:0 "Orbital Station destroyed"
+
+ ###############################
+ ###   Nomadic Headquarters  ###
+ ###############################
+
+ name_giga_nomadic_headquarters:0 "Nomadic Headquarters"
+ giga_nomadic_headquarters_0:0 "$gc_mega$$name_giga_nomadic_headquarters$ Site"
+ giga_nomadic_headquarters_0_DESC:0 "REPLACE_ME" #todo
+ giga_nomadic_headquarters_0_MEGASTRUCTURE_DETAILS:0 "£gigastructural£ $giga_list_category_megastructure$ - $giga_list_category_miscellaneous$\nCreates a §YMobile Megastructure§! capable of housing large facilities for various purposes."
+ giga_nomadic_headquarters_0_CONSTRUCTION_INFO_DELAYED:0 "$giga_list_additional_data$ - Allows building §HSub-structure Modules.§!" #todo turn into concept
+ requires_no_giga_nomadic_headquarters:0 "$TRIGGER_FAIL$Cannot build due to existing $name_giga_nomadic_headquarters$."
+
+ giga_nomadic_headquarters_1:0 "$name_giga_nomadic_headquarters$"
+ giga_nomadic_headquarters_1_DESC:0 "$giga_nomadic_headquarters_0_DESC$"
+
+ mod_giga_nomadic_headquarters_limit_add:0 "$name_giga_nomadic_headquarters$ Capacity"
+ giga_tech_repeatable_nomadic_headquarters_cap: "$name_giga_nomadic_headquarters$ Management Protocols"
+ giga_tech_repeatable_nomadic_headquarters_cap_desc: "Advanced construction and maintenance protocols to allow construction and management of additional §Y$name_giga_nomadic_headquarters$s§! along our $concept_waylines$."
+ giga_nomadic_headquarters_capacity_increase_title: "§Y$name_giga_nomadic_headquarters$§! capacity: §G+1§!"
+ giga_nomadic_headquarters_capacity_increase_desc: "Empire capacity for §Y$name_giga_nomadic_headquarters$§! is increased by §G+1§!"
+
+ giga_tech_nomadic_headquarters:0 "$name_giga_nomadic_headquarters$"
+ giga_tech_nomadic_headquarters_desc:0 "Our nomadic lifestyle has limited our possibilities to make use of large orbital structures. However, with this mobile Headquarter design, we can bridge the gap to settled empires!"
+ allow_nomadic_headquarters:0 "§H$UNLOCKS_MEGASTRUCTURE$:§! $name_giga_nomadic_headquarters$"
+ desc_nomadic_headquarters:0 "$giga_nomadic_headquarters_0_DESC$"
