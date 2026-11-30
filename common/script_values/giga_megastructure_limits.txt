@@ -354,4 +354,12 @@ giga_nidavellir_limit = {
         add = giga_nidavellir_cap
     }
 }
+
+giga_nomadic_headquarters_limit = {
+    base = 0
+    add = modifier:giga_nomadic_headquarters_limit_add
+    modifier = {
+        add = giga_nomadic_headquarters_cap
+    }
+}
 # EOF :3
