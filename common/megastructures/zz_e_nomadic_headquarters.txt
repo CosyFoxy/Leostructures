@@ -67,6 +67,7 @@ giga_nomadic_headquarters_0 = {
             }
         }
         custom_tooltip = {
+            #todo add variable
             fail_text = "requires_not_capped"
             from = {
                 OR = {
@@ -79,7 +80,7 @@ giga_nomadic_headquarters_0 = {
             }
         }
     }
-
+    # todo decide between free placement and planet placement
     placement_rules = {
         planet_possible = {
             custom_tooltip = {
@@ -106,8 +107,6 @@ giga_nomadic_headquarters_0 = {
                 fail_text = "requires_no_existing_megastructure"
                 has_any_megastructure = no
             }
-
-            #todo whether it can be built on planets with orbital stations
         }
     }
 
@@ -115,6 +114,7 @@ giga_nomadic_headquarters_0 = {
         save_event_target_as = giga_system
         if = { limit = { exists = fromfrom.planet } fromfrom.planet = { save_event_target_as = giga_planet } }
         from = {
+            save_event_target_as = giga_nomad_builder
             create_message = {
                 type = MEGASTRUCTURE_BUILT
                 localization = MESSAGE_MEGASTRUCTURE_BUILT
@@ -134,9 +134,17 @@ giga_nomadic_headquarters_0 = {
             change_variable = { which = giga_current_nomadic_headquarters value = 1 }
         }
         fromfrom.planet = {
-            if = { limit = { exists = orbital_station } orbital_station = { dismantle = yes } }
-            #todo decide whether this should destroy another empire's orbital station and if so, whether this creates opinion malus
-
+            if = { limit = { exists = orbital_station }
+                orbital_station = {
+                    dismantle = yes
+                    owner? = {
+                        add_opinion_modifier = {
+                            modifier = giga_nomads_destroyed_orbital_station
+                            who = event_target:giga_nomad_builder
+                        }
+                    }
+                }
+            }
             giga_set_has_mega_flag = yes
             set_planet_flag = has_giga_nomadic_headquarters
         }
@@ -185,7 +193,6 @@ giga_nomadic_headquarters_0 = {
 
     ai_weight = {
         weight = value:giga_ai_base_mega
-
         mult = value:giga_ai_upkeep|RESOURCE|energy|AMOUNT|100|
         mult = value:giga_ai_no_colony
         mult = value:giga_ai_weight_savings|CATEGORY|important|RESOURCE|alloys|AMOUNT|20000|
@@ -238,7 +245,7 @@ giga_nomadic_headquarters_1 = {
         #todo add modules
         #giga_nomadic_headquarters_module_test
     }
-    initial_module_capacity = 1
+    initial_module_capacity = 3
     max_module_capacity = 3
 
     on_build_start = {

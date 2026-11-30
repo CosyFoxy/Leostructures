@@ -127,3 +127,18 @@ giga_opinion_from_jobs = {
 		#multiply = from.value:giga_get_opinion_from_jobs
 	}
 }
+
+giga_nomads_destroyed_orbital_station = {
+	opinion = {
+		base = @arkship_harvest_resources_opinion_penalty
+	}
+
+	accumulative = yes
+	min = -1000
+	decay = {
+		base = 1.25
+		modifier = {
+			factor = value:negative_opinion_decay_rate
+		}
+	}
+}
