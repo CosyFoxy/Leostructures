@@ -673,3 +673,22 @@ giga_tech_repeatable_dyson_swarm_cap = {
 		dyson_swarm_limit_add = 1
 	}
 }
+
+giga_tech_repeatable_nomadic_headquarters_cap = { #todo add icon
+	icon = giga_tech_orbital_naval_logistics
+	inline_script = {
+		script = technology/giga_mega_repeatable
+		name = nomadic_headquarters
+		area = society
+		category = military_theory
+		cost = @giga_megastructure_base_tech_cost
+		cost_per_level = @giga_megastructure_per_level_cost
+		prerequisites = giga_tech_nomadic_headquarters
+	}
+	weight_modifier = {
+		modifier = {
+			factor = 0
+			is_nomadic = no
+		}
+	}
+}

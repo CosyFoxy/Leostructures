@@ -5,7 +5,7 @@ giga_nomadic_headquarters_0 = {
     place_entity_on_planet_plane = no
     entity_offset = { x = 0 y = -20 }
     prerequisites = {
-        tech_mega_engineering #todo choose tech
+        giga_tech_nomadic_headquarters
     }
 
 
@@ -41,7 +41,7 @@ giga_nomadic_headquarters_0 = {
         #unless new tech used check for nomads
         is_nomadic = yes
 
-        has_technology = tech_mega_engineering #todo decide tech
+        has_technology = giga_tech_nomadic_headquarters
         NOT = { has_global_flag = giga_nomadic_headquarters_disabled }
         OR = {
             has_global_flag = giga_nomadic_headquarters_capped_u
@@ -163,7 +163,7 @@ giga_nomadic_headquarters_0 = {
     }
     dismantle_possible = {
         can_dismantle_megastructure = {
-            TECH = tech_mega_engineering #todo decide tech
+            TECH = giga_tech_nomadic_headquarters
         }
     }
     on_dismantle_complete = {
@@ -292,7 +292,7 @@ giga_nomadic_headquarters_1 = {
 
     dismantle_possible = {
         can_dismantle_megastructure = {
-            TECH = tech_mega_engineering #todo decide tech
+            TECH = giga_tech_nomadic_headquarters
         }
     }
 
