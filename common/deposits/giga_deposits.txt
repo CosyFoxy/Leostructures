@@ -84,10 +84,6 @@ d_giga_lifeless_iodizium_1 = {
 
 	potential = {
 		is_planet_habitable = yes
-		OR = {
-			is_colony = yes
-			is_colonizable = yes
-		}
 	}
 
 	planet_modifier = {
