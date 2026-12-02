@@ -72,6 +72,9 @@
   d_giga_hab_iodizium_1:0 "Iodizium Deposit"
   d_giga_hab_iodizium_1_desc:0 "This Habitat Complex is built near an exploitable iodizium crystal deposit."
 
+  d_giga_habitable_iodizium:0 "Iodizium Deposit"
+  d_giga_habitable_iodizium_desc:0 "This world has an exploitable source of iodizium crystals."
+
   #########################################
   ### Mega Deposits ######################
   #########################################

@@ -1,11 +1,5 @@
 d_iodizium_deposit = {
 	category = deposit_cat_rare_resource
-	potential = {
-		OR = {
-			is_colony = no
-			is_colonizable = no
-		}
-	}
 	resources = {
 		category = orbital_mining_deposits
 		produces = {
@@ -18,9 +12,8 @@ d_iodizium_deposit = {
 	habitat_modifier = {
 		district_hab_mining_max_add = 3
 	}
-	should_swap_deposit_on_terraforming = yes
 	terraforming_swap_types = {
-		d_giga_lifeless_iodizium_1
+
 	}
 
 	drop_weight = {
@@ -30,12 +23,6 @@ d_iodizium_deposit = {
 
 d_iodizium_deposit_1 = {
 	icon = d_iodizium_deposit
-	potential = {
-		OR = {
-			is_colony = no
-			is_colonizable = no
-		}
-	}
 	category = deposit_cat_rare_resource
 	resources = {
 		category = orbital_mining_deposits
@@ -49,10 +36,6 @@ d_iodizium_deposit_1 = {
 	habitat_modifier = {
 		district_hab_mining_max_add = 1
 	}
-	should_swap_deposit_on_terraforming = yes
-	terraforming_swap_types = {
-		d_giga_lifeless_iodizium_1
-	}
 
 	drop_weight = {
 		weight = 0
@@ -62,7 +45,7 @@ d_iodizium_deposit_1 = {
 d_giga_hab_iodizium_1 = {
 	icon = d_iodizium_deposit
 	is_for_colonizable = yes
-	category = deposit_cat_rare
+	category = deposit_cat_rare_resource
 
 	potential = {
 		can_have_habitable_deposits = yes
@@ -79,17 +62,36 @@ d_giga_hab_iodizium_1 = {
 }
 
 d_giga_lifeless_iodizium_1 = {
+	icon = d_iodizium_deposit
 	is_for_colonizable = yes
 	category = deposit_cat_rare
 
 	potential = {
-		is_planet_habitable = yes
+		can_have_habitable_deposits = yes
 	}
 
 	planet_modifier = {
 		district_mining_max_add = 4
 	}
+	should_swap_deposit_on_terraforming = yes
+	terraforming_swap_types = { d_giga_habitable_iodizium }
+	drop_weight = {
+		weight = 0
+	}
+}
 
+d_giga_habitable_iodizium = {
+	is_for_colonizable = yes
+	category = deposit_cat_rare
+
+	potential = {
+		is_planet_habitable = yes
+		giga_is_lifeless = no
+	}
+
+	planet_modifier = {
+		district_mining_max_add = 4
+	}
 	drop_weight = {
 		weight = 0
 	}

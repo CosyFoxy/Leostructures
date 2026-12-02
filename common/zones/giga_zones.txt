@@ -1688,7 +1688,7 @@ zone_giga_iodizium = {
 		owner? = {
 			has_technology = giga_tech_fusion_suppressor
 		}
-		has_deposit = d_giga_lifeless_iodizium_1
+		has_deposit = d_giga_habitable_iodizium
 	}
 
 	unlock = { # planet scope
